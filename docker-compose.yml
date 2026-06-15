@@ -1,0 +1,72 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    container_name: frontend 
+    volumes:
+      # - ./frontend:/app
+      - /app/node_modules        # 🔒 исключаем node_modules на хосте
+    environment:
+      - BACKEND_API_URL=http://gateway:80
+      - CHOKIDAR_USEPOLLING=true
+    develop:
+      watch:
+        - action: sync
+          path: ./frontend/src
+          target: /app/src
+          ignore:
+            - node_modules/
+        - action: rebuild
+          path: ./frontend/package.json 
+    command: npm run dev
+
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "5054:80"
+    container_name: backend
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./ShutafimService/Uploads:/app/Uploads
+
+  db:
+    image: postgres:latest
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_DB: ShutafimDataBase
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgresUser
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  gateway:
+    build:
+      context: ./Gateway/ShutafimGatewayAPI
+    ports:
+      - "5050:80"
+    container_name: gateway
+    environment:
+      - ASPNETCORE_URLS=http://+:80
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+

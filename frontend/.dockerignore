@@ -1,0 +1,35 @@
+# Игнорируем node_modules (будет установлено внутри контейнера)
+node_modules
+**/node_modules
+
+# Игнорируем логи
+npm-debug.log
+yarn-debug.log*
+yarn-error.log*
+
+# Игнорируем временные файлы системы
+.DS_Store
+*.swp
+*.swo
+
+# Git- и CI-файлы
+.git
+.gitignore
+.gitattributes
+
+# Среда разработки
+.vscode
+.idea
+
+# Кэш-папки
+.next
+out
+coverage
+dist
+
+# .env-файлы (если вы не хотите включать их в образ)
+.env
+.env.local
+.env.development
+.env.test
+.env.production

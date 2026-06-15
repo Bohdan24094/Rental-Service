@@ -1,0 +1,6 @@
+@ShutafimGatewayAPI_HostAddress = http://localhost:5160
+
+GET {{ShutafimGatewayAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

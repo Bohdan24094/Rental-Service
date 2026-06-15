@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* width */
+::-webkit-scrollbar {
+  width: 0;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #c4c4c4;
+  border-radius: 15px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #979797;
+}
+
+@layer utilities {
+  .dropdown-content-width-full {
+    width: var(--radix-dropdown-menu-trigger-width);
+    max-height: var(--radix-dropdown-menu-content-available-height);
+  }
+
+  .scroll-bar::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  .field-sizing-content {
+    field-sizing: content;
+  }
+
+  .motivation-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    cursor: pointer;
+    outline: none;
+    border-radius: 15px;
+    padding: 0;
+    height: 12px;
+    position: relative;
+    background: #ecedf1;
+  }
+
+  .motivation-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 14px;
+    width: 14px;
+    background-color: white;
+    box-shadow:
+      0px 0 0 2px rgb(3, 79, 165),
+      0px 2px 4px 0px rgba(0, 0, 0, 1);
+    border-radius: 50%;
+    z-index: 10;
+    border: none;
+  }
+
+  .motivation-range-thumb-hide::-webkit-slider-thumb {
+    opacity: 0;
+  }
+
+  @media (min-width: 1100px) {
+    .motivation-range {
+      height: 12px !important;
+    }
+
+    .motivation-range::-webkit-slider-thumb {
+      height: 14px !important ;
+      width: 14px !important;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .motivation-range {
+      height: 10px !important;
+    }
+
+    .motivation-range::-webkit-slider-thumb {
+      height: 12px !important;
+      width: 12px !important;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    --wrong: 0, 100%, 76%;
+    --wrong-background: 0, 53%, 58%;
+
+    --nav-offset-top: 119px;
+    --nav-offset-left: 119px;
+
+    --icon: 213, 22%, 70%;
+    --icon-heart: 2, 77%, 55%;
+
+    --background: 0, 0%, 96%, 1;
+    --foreground: 222.2 84% 4.9%;
+
+    --primary: 207, 94%, 50%;
+    --primary-foreground: 202, 80%, 85%;
+    --primary-background: 212, 96%, 33%;
+
+    --secondary: 216, 69%, 10%;
+    --secondary-foreground: 212, 28%, 18%;
+    --secondary-background: 212, 29%, 35%;
+    --secondary-muted-background: 203, 80%, 84%;
+
+    --button: 228, 15%, 94%;
+    --button-checkbox: 228, 15%, 94%;
+
+    --muted-text: 180, 2%, 40%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

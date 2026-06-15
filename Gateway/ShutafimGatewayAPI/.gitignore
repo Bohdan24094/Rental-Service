@@ -1,0 +1,54 @@
+# Build results
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio working folder
+.vs/
+
+# Rider IDE
+.idea/
+
+# Docker artifacts
+*.tar
+docker-compose.override.yml
+**/Dockerfile
+
+# Auto-generated settings
+appsettings.Development.json
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# Logs
+*.log
+
+# Test results
+TestResults/
+
+# VSCode
+.vscode/
+
+# .NET tools
+*.nupkg
+packages/
+
+# Design-time cache
+**/DesignTimeBuild/
+**/FileContentIndex/
+**/v17/
+
+# Others
+*.db
+*.db-shm
+*.db-wal
+*.pid
+
+# OS files
+.DS_Store
+Thumbs.db

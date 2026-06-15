@@ -1,0 +1,12 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\backend",
+    "\\backend\\ShutafimService",
+    "\\backend\\ShutafimService\\Application",
+    "\\backend\\ShutafimService\\Application\\Services",
+    "\\backend\\ShutafimService\\Application\\Services\\Authentication"
+  ],
+  "SelectedNode": "\\backend\\ShutafimService\\Application\\Services\\Authentication\\JwtTokenService.cs",
+  "PreviewInSolutionExplorer": false
+}
